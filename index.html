@@ -1,0 +1,210 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Holi - Krishna Blessings</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+overflow:hidden;
+color:white;
+
+/* Animated Holi Background */
+background:linear-gradient(45deg,#ff0080,#ff8c00,#40e0d0,#ff1493,#00c9ff);
+background-size:400% 400%;
+animation:bgMove 12s infinite alternate;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+100%{background-position:100% 50%;}
+}
+
+/* Main Card */
+.card{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 30px rgba(0,0,0,0.3);
+max-width:92%;
+animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(40px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* Krishna Image Glow */
+.krishna-box{
+position:relative;
+display:inline-block;
+margin-bottom:15px;
+}
+
+.krishna-box::before{
+content:"";
+position:absolute;
+top:-15px;
+left:-15px;
+right:-15px;
+bottom:-15px;
+border-radius:50%;
+background:linear-gradient(45deg,#ff0,#ff4081,#00e5ff,#76ff03);
+filter:blur(25px);
+z-index:-1;
+animation:rotateGlow 6s linear infinite;
+}
+
+@keyframes rotateGlow{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+
+.krishna{
+width:140px;
+height:140px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid white;
+}
+
+/* Title */
+h1{
+font-family:'Pacifico',cursive;
+font-size:2.4rem;
+margin-bottom:10px;
+animation:colorChange 3s infinite;
+}
+
+@keyframes colorChange{
+0%{color:#fff;}
+25%{color:#ffeb3b;}
+50%{color:#00e5ff;}
+75%{color:#ff4081;}
+100%{color:#fff;}
+}
+
+p{
+font-size:1.1rem;
+margin-bottom:20px;
+}
+
+/* Button */
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+background:linear-gradient(45deg,#ff512f,#dd2476);
+color:white;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* Color Splash */
+.splash{
+position:absolute;
+width:14px;
+height:14px;
+border-radius:50%;
+pointer-events:none;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh);opacity:1;}
+100%{transform:translateY(110vh);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- Krishna Image -->
+<div class="krishna-box">
+<img class="krishna"
+src="https://i.postimg.cc/8kYPNKGw/images-(3).jpg"
+alt="Little Krishna">
+</div>
+
+<h1>🌸 Happy Holi 🌸</h1>
+
+<p id="wishText">
+May Lord Krishna fill your life with
+colors of joy, love and happiness ✨
+</p>
+
+<button onclick="startHoli()">Celebrate Holi 🎉</button>
+
+</div>
+
+<!-- Music -->
+<audio id="holiSong" loop>
+<source src="https://image2url.com/r2/default/audio/1772506521136-3e909534-262d-4740-9d90-187cda4b3711.m4a" type="audio/mpeg">
+</audio>
+
+<script>
+
+function startHoli(){
+
+document.getElementById("holiSong").play();
+
+document.getElementById("wishText").innerHTML=
+"🎨 Radhe Radhe! <br><b>Happy Holi from Lord Krishna 💙</b><br>May your life be full of divine colors!";
+
+createColors();
+}
+
+/* Color Rain */
+function createColors(){
+
+setInterval(()=>{
+
+let color=document.createElement("div");
+color.classList.add("splash");
+
+color.style.left=Math.random()*100+"vw";
+
+let colors=["#ff0","#ff4081","#00e5ff","#76ff03","#ff9100","#e040fb"];
+color.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+color.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(color);
+
+setTimeout(()=>{color.remove();},5000);
+
+},150);
+}
+
+</script>
+
+</body>
+</html>
